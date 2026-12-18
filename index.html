@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Pizza | Справжня італійська душа</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="notification-container"></div>
+
+    <!-- НАВІГАЦІЯ -->
+    <header>
+        <nav class="container">
+            <div class="logo" onclick="app.showPage('home')">BELLA<span>PIZZA</span></div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="app.showPage('home')">Головна</a></li>
+                <li><a href="#" onclick="app.showPage('menu')">Меню</a></li>
+                <li id="nav-orders" style="display:none;"><a href="#" onclick="app.showPage('orders')">Замовлення</a></li>
+                <li id="nav-auth"><a href="#" class="btn-outline btn-small" onclick="app.showPage('auth')">Увійти</a></li>
+                <li id="nav-profile" style="display:none;"><a href="#" onclick="app.showPage('profile')">Профіль</a></li>
+            </ul>
+            <div class="header-controls">
+                <button id="theme-toggle" class="icon-btn" onclick="app.toggleTheme()" title="Змінити тему">🌙</button>
+                <div class="cart-icon" onclick="app.checkAuthAndGoToOrders()" title="Ваші замовлення">
+                    🛒 <span id="cart-badge">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ГОЛОВНА СТОРІНКА -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Смак, який неможливо забути</h1>
+                    <p>Традиційні рецепти Неаполя, дров'яна піч та виключно фермерські інгредієнти. Доставимо гарячою за 30 хвилин.</p>
+                    <button class="btn-primary pulse" onclick="app.showPage('menu')">Дивитись меню</button>
+                </div>
+            </div>
+
+            <!-- Акції -->
+            <div class="container promo-section">
+                <div class="promo-card" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);">
+                    <h3>🎁 Знижка -20% на самовивіз</h3>
+                    <p>Заберіть замовлення самостійно та отримайте приємний бонус.</p>
+                </div>
+                <div class="promo-card" style="background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);">
+                    <h3>🍕 1+1 = 3</h3>
+                    <p>Замовляйте дві великі піци та отримуйте класичну Маргариту в подарунок!</p>
+                </div>
+            </div>
+
+            <!-- Про ресторан -->
+            <div class="container" style="margin-top: 60px;">
+                <div class="section-title">
+                    <h2>Чому вибирають Bella Pizza?</h2>
+                    <p>Більше 11 років досвіду в кулінарії</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔥</div>
+                        <h4>Дров'яна піч</h4>
+                        <p>Автентична італійська піч на дровах температурою 350°C надає пиці неповторний смак.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌾</div>
+                        <h4>Органічні інгредієнти</h4>
+                        <p>Тільки фермерські овочі та м'ясо найвищої якості від перевірених постачальників.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h4>Швидка доставка</h4>
+                        <p>Гарячу піцу доставимо за 30 хвилин в охолоджувальному кейсі температури.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍🍳</div>
+                        <h4>Досвідчені шефи</h4>
+                        <p>Наші кухарі проходили навчання в Неаполі та мають сертифікацію AVPN.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💯</div>
+                        <h4>Гарантія якості</h4>
+                        <p>Якщо замовлення не сподобається - повертаємо 100% грошей без запитань.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎉</div>
+                        <h4>Постійні акції</h4>
+                        <p>Щомісяця нові пропозиції, бонуси та сюрпризи для наших гостей.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Статистика -->
+            <div class="container" style="margin-top: 60px; margin-bottom: 60px;">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">15 000+</div>
+                        <div class="stat-label">Задоволених клієнтів</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Авторських рецептів</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">11</div>
+                        <div class="stat-label">Років у бізнесі</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">30 хв</div>
+                        <div class="stat-label">Гарантована доставка</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СТОРІНКА МЕНЮ -->
+        <section id="menu" class="page container">
+            <div class="section-title">
+                <h2>Наше Меню</h2>
+                <p>Оберіть піцу або створіть власну за допомогою шеф-конструктора</p>
+            </div>
+            
+            <div class="menu-filters">
+                <button class="filter-btn active" onclick="app.filterMenu('all')">Усі</button>
+                <button class="filter-btn" onclick="app.filterMenu('класика')">Класика</button>
+                <button class="filter-btn" onclick="app.filterMenu('м\'ясні')">М'ясні</button>
+                <button class="filter-btn" onclick="app.filterMenu('вегетаріанські')">Вегетаріанські</button>
+                <button class="filter-btn" onclick="app.filterMenu('преміум')">Преміум</button>
+                <button class="filter-btn" onclick="app.filterMenu('морські')">Морські</button>
+            </div>
+
+            <div class="menu-grid" id="pizza-grid">
+                <!-- Генерується через JS -->
+            </div>
+
+            <div class="custom-pizza-banner">
+                <div class="custom-content">
+                    <h3>Станьте шеф-кухарем!</h3>
+                    <p>Створіть свій унікальний рецепт. Понад 20 інгредієнтів на вибір.</p>
+                    <button class="btn-primary" onclick="orderModal.openModal('custom')">Зібрати піцу</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ВКЛАДКА ЗАМОВЛЕНЬ -->
+        <section id="orders" class="page container">
+            <div style="padding: 40px 0;">
+                <div class="section-title">
+                    <h2>Мої Замовлення</h2>
+                    <p>Стан ваших замовлень та історія</p>
+                </div>
+                <div id="orders-container">
+                    <!-- Генерується через JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- СТОРІНКА АВТОРИЗАЦІЇ -->
+        <section id="auth" class="page container">
+            <div class="auth-box">
+                <div class="auth-tabs">
+                    <button id="tab-login" class="active" onclick="auth.switchTab('login')">Вхід</button>
+                    <button id="tab-reg" onclick="auth.switchTab('reg')">Реєстрація</button>
+                </div>
+                
+                <div id="form-login" class="auth-form">
+                    <div class="input-group">
+                        <label>Електронна пошта</label>
+                        <input type="email" id="l-email" placeholder="mail@example.com" class="styled-input">
+                    </div>
+                    <div class="input-group">
+                        <label>Пароль</label>
+                        <input type="password" id="l-pass" placeholder="••••••••" class="styled-input">
+                    </div>
+                    <button class="btn-primary" onclick="auth.login()">Увійти до системи</button>
+                </div>
+
+                <div id="form-reg" class="auth-form" style="display:none;">
+                    <div class="input-group">
+                        <label>Ваше ім'я</label>
+                        <input type="text" id="r-name" placeholder="Олександр" class="styled-input">
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="r-email" placeholder="mail@example.com" class="styled-input">
+                    </div>
+                    <div class="input-group">
+                        <label>Створити пароль</label>
+                        <input type="password" id="r-pass" placeholder="Мін. 4 символи" class="styled-input">
+                    </div>
+                    <button class="btn-primary" onclick="auth.register()">Створити акаунт</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПРОФІЛЬ -->
+        <section id="profile" class="page container">
+            <div class="profile-header">
+                <div class="profile-avatar">👤</div>
+                <div class="user-info">
+                    <h2>Особистий кабінет</h2>
+                    <p id="user-name-display" class="highlight"></p>
+                </div>
+                <button class="btn-outline" onclick="auth.logout()">Вийти з акаунту</button>
+            </div>
+            
+            <div class="history-section">
+                <h3>Інформація профілю</h3>
+                <p style="color: var(--text-muted); margin-top: 15px;">Для управління замовленнями перейдіть на вкладку <strong>Замовлення</strong></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- МОДАЛЬНЕ ВІКНО ЗАМОВЛЕННЯ -->
+    <div id="order-modal" class="overlay">
+        <div class="modal-card">
+            <button class="close-btn" onclick="app.closeModals()">×</button>
+            <h2 id="modal-title">Назва піци</h2>
+            
+            <div class="ingredients-builder">
+                <h4>Додати інгредієнти:</h4>
+                <div id="ingredients-list" class="checkbox-grid"></div>
+            </div>
+
+            <div class="order-summary">
+                <div class="price-display">Разом: <span id="modal-price">0</span> ₴</div>
+                <button class="btn-primary" onclick="orderModal.submitOrder()">Оформити замовлення</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo">BELLA<span>PIZZA</span></div>
+                <p style="margin-top: 15px; color: #888;">Найкраща піцерія міста. Готуємо з любов'ю з 2015 року.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>📞 +38 (099) 123-45-67</p>
+                <p>📍 вул. Центральна, 10</p>
+                <p>✉️ hello@bellapizza.ua</p>
+            </div>
+            <div class="footer-col newsletter">
+                <h4>Підписка на новини</h4>
+                <p>Отримуйте секретні промокоди!</p>
+                <div class="subs-box">
+                    <input type="email" placeholder="Ваш Email" class="styled-input">
+                    <button class="btn-primary" onclick="app.notify('Дякуємо за підписку! 💌')">▶</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bella Pizza. Усі права захищено.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
